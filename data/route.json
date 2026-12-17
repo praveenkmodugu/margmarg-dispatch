@@ -1,0 +1,27 @@
+{
+  "route_id": "greater_noida_to_agra_toll_yamuna_expressway",
+  "route_name": "Greater Noida Zero Point to Agra Toll Plaza",
+  "road": "Yamuna Expressway",
+  "route_distance_km": 150,
+  "distance_note": "Approximate kilometre markers published by YEIDA. This prototype ends at Agra Toll Plaza (km 150), not the full expressway endpoint at Kuberpur.",
+  "source": "Yamuna Expressway Industrial Development Authority (YEIDA)",
+  "source_url": "https://yamunaexpresswayauthority.com/About-Us/Infrastructure/yamuna-expressway/provisions",
+  "waypoints": [
+    {
+      "id": "zero_point",
+      "km_from_start": 0
+    },
+    {
+      "id": "jewar",
+      "km_from_start": 38
+    },
+    {
+      "id": "mathura",
+      "km_from_start": 95
+    },
+    {
+      "id": "agra",
+      "km_from_start": 150
+    }
+  ]
+}

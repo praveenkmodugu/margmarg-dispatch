@@ -1,0 +1,30 @@
+[
+  {
+    "id": "zero_point",
+    "name": "Zero Point, Greater Noida",
+    "latitude": 28.449755,
+    "longitude": 77.491324,
+    "sequence": 1
+  },
+  {
+    "id": "jewar",
+    "name": "Jewar Toll Plaza",
+    "latitude": 28.11465,
+    "longitude": 77.575418,
+    "sequence": 2
+  },
+  {
+    "id": "mathura",
+    "name": "Mathura Toll Plaza",
+    "latitude": 27.660315,
+    "longitude": 77.733317,
+    "sequence": 3
+  },
+  {
+    "id": "agra",
+    "name": "Agra Toll Plaza",
+    "latitude": 27.303578,
+    "longitude": 78.003327,
+    "sequence": 4
+  }
+]

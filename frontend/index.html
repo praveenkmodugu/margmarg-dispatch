@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MargMarg Dispatch — Winter Visibility Briefing</title>
+<style>
+:root {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #182321;
+    background: #f4f7f5;
+    font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+    background: #102d29;
+    color: white;
+    padding: 19px max(22px, calc((100% - 1120px)/2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand { font-weight: 800; letter-spacing: 1.5px; }
+.brand span { color: #8dd9b3; }
+.pill {
+    border: 1px solid #557d70;
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 12px;
+    color: #bcebd1;
+}
+main { max-width: 1120px; margin: 42px auto; padding: 0 22px; }
+.eyebrow {
+    color: #28775e;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+h1 { font-size: clamp(30px, 5vw, 43px); margin: 10px 0; }
+.subtitle { color: #60716b; line-height: 1.6; }
+.route {
+    margin-top: 26px;
+    background: #e4eee9;
+    padding: 17px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.route strong { color: #204a3d; }
+.panel {
+    background: white;
+    border: 1px solid #e0e8e3;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 22px;
+    box-shadow: 0 5px 20px rgba(22, 55, 42, 0.035);
+}
+h2 { font-size: 19px; margin: 0 0 8px; }
+.muted { color: #718078; font-size: 13px; line-height: 1.5; }
+.fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 22px;
+}
+.field label {
+    display: block;
+    color: #52635b;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7e1da;
+    border-radius: 8px;
+    color: #1d3028;
+    background: white;
+    font: inherit;
+}
+.departures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+button {
+    border: 0;
+    background: #17684f;
+    color: white;
+    padding: 13px 21px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+button:hover { background: #10533e; }
+button:disabled { opacity: .6; cursor: wait; }
+#generate { margin-top: 23px; width: 100%; }
+#status { margin-top: 15px; font-size: 13px; color: #53685d; }
+#error { color: #a33232; }
+#results { margin-top: 30px; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 18px;
+}
+.option {
+    background: white;
+    border: 1px solid #dfe8e2;
+    border-radius: 12px;
+    padding: 18px;
+}
+.option h3 { font-size: 15px; margin: 0 0 17px; }
+.value { font-size: 30px; font-weight: 750; letter-spacing: -1px; }
+.unit { color: #718078; font-size: 12px; }
+.location { font-size: 12px; color: #52635b; margin-top: 5px; }
+.arrival { border-top: 1px solid #e7ede8; margin-top: 16px; padding-top: 13px; }
+.arrival p { font-size: 12px; color: #68766f; margin: 5px 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+th, td { text-align: left; padding: 13px 10px; border-bottom: 1px solid #e8eee9; }
+th { color: #63746b; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.notice {
+    background: #f0f4f1;
+    border-left: 3px solid #5d8d73;
+    padding: 14px 17px;
+    border-radius: 4px;
+    color: #52635b;
+    font-size: 12px;
+    line-height: 1.65;
+    margin-top: 22px;
+}
+.hidden { display: none; }
+footer {
+    max-width: 1120px;
+    margin: 38px auto 0;
+    padding: 20px 22px 35px;
+    color: #718078;
+    font-size: 12px;
+    border-top: 1px solid #e0e8e3;
+}
+@media (max-width: 700px) {
+    main { margin-top: 28px; }
+    .fields, .departures, .cards { grid-template-columns: 1fr; }
+    .panel { padding: 19px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="brand">MARG<span>MARG</span></div>
+    <div class="pill">HACKATHON PROTOTYPE</div>
+</header>
+
+<main>
+    <div class="eyebrow">Winter road operations</div>
+    <h1>Winter Visibility Briefing</h1>
+    <p class="subtitle">
+        Compare forecast visibility along your journey using estimated
+        waypoint arrival times.
+    </p>
+
+    <div class="route">
+        <strong>Greater Noida</strong>
+        <span>→</span>
+        <strong>Agra</strong>
+        <span class="muted">· Yamuna Expressway · Approximately 150 km</span>
+    </div>
+
+    <section class="panel">
+        <h2>Plan your departure</h2>
+        <p class="muted">
+            Choose a travel date and up to three departure times.
+            Travel speed is an adjustable planning assumption.
+        </p>
+
+        <form id="briefingForm">
+            <div class="fields">
+                <div class="field">
+                    <label for="date">DEPARTURE DATE</label>
+                    <input id="date" type="date" value="2026-12-23" required>
+                </div>
+                <div class="field">
+                    <label for="speed">AVERAGE SPEED (KM/H)</label>
+                    <input id="speed" type="number" min="20" max="120"
+                           step="5" value="80" required>
+                </div>
+                <div class="field">
+                    <label>ROUTE</label>
+                    <input value="Greater Noida → Agra" disabled>
+                </div>
+            </div>
+
+            <div class="departures">
+                <div class="field">
+                    <label for="time1">DEPARTURE OPTION 1</label>
+                    <input id="time1" type="time" value="00:00" required>
+                </div>
+                <div class="field">
+                    <label for="time2">DEPARTURE OPTION 2</label>
+                    <input id="time2" type="time" value="02:00" required>
+                </div>
+                <div class="field">
+                    <label for="time3">DEPARTURE OPTION 3</label>
+                    <input id="time3" type="time" value="04:00" required>
+                </div>
+            </div>
+
+            <button id="generate" type="submit">Generate visibility briefing</button>
+        </form>
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="error" role="alert"></div>
+    </section>
+
+    <section id="results" class="hidden">
+        <div class="eyebrow">Forecast comparison</div>
+        <h2 style="font-size:25px;margin-top:8px">Departure options</h2>
+        <p class="muted" id="resultSummary"></p>
+        <div class="cards" id="optionCards"></div>
+
+        <section class="panel">
+            <h2>Waypoint forecast details</h2>
+            <p class="muted">Forecast values at the estimated arrival times.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Departure</th>
+                            <th>Waypoint</th>
+                            <th>Arrival</th>
+                            <th>Forecast visibility</th>
+                            <th>Forecast time offset</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detailRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="notice" id="limitations"></div>
+    </section>
+</main>
+
+<footer>
+    MargMarg Dispatch · Weather forecasts provided by Open-Meteo.
+    <br>
+    Forecast information is not a live roadside measurement or a road-safety assessment.
+</footer>
+
+<script>
+const API_URL = "http://127.0.0.1:8000/briefing";
+
+
+// Keep departure dates within the seven-day forecast window.
+const departureDateInput = document.getElementById("date");
+
+function localDateValue(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+const today = new Date();
+const firstAllowedDate = new Date(
+    today.getFullYear(), today.getMonth(), today.getDate()
+);
+
+const lastAllowedDate = new Date(firstAllowedDate);
+lastAllowedDate.setDate(lastAllowedDate.getDate() + 6);
+
+const minimumDate = localDateValue(firstAllowedDate);
+const maximumDate = localDateValue(lastAllowedDate);
+
+departureDateInput.min = minimumDate;
+departureDateInput.max = maximumDate;
+
+if (
+    departureDateInput.value < minimumDate ||
+    departureDateInput.value > maximumDate
+) {
+    const tomorrow = new Date(firstAllowedDate);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    departureDateInput.value = localDateValue(tomorrow);
+}
+
+const form = document.getElementById("briefingForm");
+const button = document.getElementById("generate");
+const statusBox = document.getElementById("status");
+const errorBox = document.getElementById("error");
+const results = document.getElementById("results");
+
+function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+}
+
+function renderBriefing(data) {
+    const cards = document.getElementById("optionCards");
+    const rows = document.getElementById("detailRows");
+
+    cards.replaceChildren();
+    rows.replaceChildren();
+
+    for (const option of data.departure_options) {
+        const card = document.createElement("article");
+        card.className = "option";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Departure · " + option.departure_time;
+
+        const value = document.createElement("div");
+        value.className = "value";
+        value.textContent =
+            Number(option.lowest_sampled_visibility_m).toLocaleString();
+
+        const unit = document.createElement("div");
+        unit.className = "unit";
+        unit.textContent = "metres · lowest sampled forecast";
+
+        const location = document.createElement("div");
+        location.className = "location";
+        location.textContent = option.lowest_visibility_waypoint;
+
+        const arrival = document.createElement("div");
+        arrival.className = "arrival";
+
+        const arrivalText = document.createElement("p");
+        arrivalText.textContent =
+            "Estimated destination arrival: " +
+            new Date(option.estimated_arrival_at_destination)
+                .toLocaleString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+
+        arrival.appendChild(arrivalText);
+        card.append(heading, value, unit, location, arrival);
+        cards.appendChild(card);
+
+        for (const point of option.waypoints) {
+            const row = document.createElement("tr");
+
+            const offset = Number(point.forecast_offset_minutes);
+            let offsetText;
+
+            if (offset > 0) {
+                offsetText = Math.round(offset) + " min before arrival";
+            } else if (offset < 0) {
+                offsetText = Math.round(Math.abs(offset)) + " min after arrival";
+            } else {
+                offsetText = "Exact hour";
+            }
+
+            addCell(row, option.departure_time);
+            addCell(row, point.name);
+            addCell(row, new Date(point.arrival_time).toLocaleTimeString(
+                "en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }
+            ));
+            addCell(row, point.visibility_m + " m");
+            addCell(row, offsetText);
+
+            rows.appendChild(row);
+        }
+    }
+
+    document.getElementById("resultSummary").textContent =
+        data.route.name + " · " +
+        data.inputs.assumed_average_speed_kmh + " km/h assumed speed";
+
+    document.getElementById("limitations").textContent =
+        data.forecast_metadata.attribution + " " +
+        data.forecast_metadata.limitations.join(" ");
+
+    results.classList.remove("hidden");
+    results.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    errorBox.textContent = "";
+    statusBox.textContent = "Retrieving forecast and preparing briefing...";
+    results.classList.add("hidden");
+    button.disabled = true;
+    button.textContent = "Generating...";
+
+    const requestBody = {
+        departure_date: document.getElementById("date").value,
+        departure_times: [
+            document.getElementById("time1").value,
+            document.getElementById("time2").value,
+            document.getElementById("time3").value
+        ],
+        average_speed_kmh: Number(document.getElementById("speed").value)
+    };
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(requestBody)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to generate briefing.");
+        }
+
+        renderBriefing(data);
+        statusBox.textContent = "Briefing generated successfully.";
+    } catch (error) {
+        const message = error.message || "An unexpected error occurred.";
+
+        if (
+            message.includes("Nearest forecast timestamp is more than 30 minutes away")
+        ) {
+            errorBox.textContent =
+                "The selected journey falls outside the available hourly forecast window. Choose a date and departure time within the available forecast period.";
+        } else if (
+            error instanceof TypeError &&
+            message.toLowerCase().includes("fetch")
+        ) {
+            errorBox.textContent =
+                "Could not connect to the MargMarg backend. Check that the local server is running.";
+        } else {
+            errorBox.textContent = message;
+        }
+
+        statusBox.textContent = "";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Generate visibility briefing";
+    }
+});
+</script>
+</body>
+</html>

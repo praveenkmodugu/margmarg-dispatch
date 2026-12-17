@@ -1,0 +1,16 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /briefing",
+  "rawPath": "/briefing",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/briefing"
+    }
+  },
+  "body": "{\"departure_date\":\"2026-12-23\",\"departure_times\":[\"00:00\",\"02:00\",\"04:00\"],\"average_speed_kmh\":80}",
+  "isBase64Encoded": false
+}

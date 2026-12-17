@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: MargMarg Dispatch - Winter Visibility Briefing
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+    MemorySize: 256
+    Architectures:
+      - x86_64
+
+Resources:
+  MargMargApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET,POST,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: "'*'"
+
+  MargMargFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: backend.app.lambda_handler
+      Events:
+        HealthEndpoint:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MargMargApi
+            Path: /health
+            Method: get
+        BriefingEndpoint:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MargMargApi
+            Path: /briefing
+            Method: post
+
+Outputs:
+  MargMargApiUrl:
+    Description: MargMarg API endpoint
+    Value: !Sub 'https://${MargMargApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/'

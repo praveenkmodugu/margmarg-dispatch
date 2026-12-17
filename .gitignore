@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.aws-sam/
+.venv/
+.DS_Store
+.env
+.env.*
