@@ -1,33 +1,57 @@
-# margmarg-dispatch
-Winter visibility departure briefing for intercity road operators
+cd /workspaces/margmarg-dispatch
+
+cat > README.md <<'EOF'
 # MargMarg Dispatch
 
-A winter visibility briefing prototype for intercity road operators.
+**Winter Visibility Briefings for Indian Intercity Road Operators**
 
-## What it does
+MargMarg Dispatch is a hackathon prototype that compares forecast visibility along a predefined highway journey for different departure times.
+
+## The Problem
+
+Winter fog can affect road visibility. Intercity operators with flexible schedules need a way to examine forecast conditions along their journey before planning a departure.
+
+## What MargMarg Does
 
 - Compares up to three departure times.
 - Estimates vehicle arrival times at four highway waypoints.
 - Retrieves hourly visibility forecasts from Open-Meteo.
-- Displays forecast comparisons in a web interface.
+- Matches waypoint arrival estimates with the nearest hourly forecast.
+- Displays visibility comparisons in a web interface.
+- Shows forecast timestamps, sources and limitations.
+
+## Demonstration Route
+
+Greater Noida Zero Point to Agra Toll Plaza via Yamuna Expressway.
+
+Approximately 150 km, using four predefined waypoints.
 
 ## Technology
 
-- Python
+- Python 3.12
 - HTML, CSS and JavaScript
 - Open-Meteo Forecast API
+- AWS Lambda-compatible Python handler
+- AWS SAM CLI
+- Docker for local Lambda simulation
 
-## Current status
+## Project Structure
 
-Working local prototype. AWS deployment and AWS integration are not yet completed.
-
-## Data attribution
-
-Weather forecast data provided by Open-Meteo.
-Source data licensed under CC BY 4.0.
-
-## Limitations
-
-Forecasts are model estimates, not roadside measurements.
-Travel times use an assumed constant average speed.
-This application does not assess or certify road safety.
+```text
+margmarg-dispatch/
+├── backend/
+│   ├── app.py
+│   └── local_server.py
+├── data/
+│   ├── route.json
+│   ├── waypoints.json
+│   └── open_meteo_sample.json
+├── events/
+│   ├── health.json
+│   └── briefing.json
+├── frontend/
+│   └── index.html
+├── scripts/
+├── tests/
+├── template.yaml
+└── README.md
